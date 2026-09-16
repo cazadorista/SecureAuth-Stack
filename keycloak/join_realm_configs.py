@@ -25,6 +25,7 @@ def load_app_roles():
         print(f"[-] BŁĄD podczas odczytu {ROLES_FILE.name}: {e}")
         return []
 
+
 def load_environment():
     if ENV_FILE.exists():
         load_dotenv(dotenv_path=ENV_FILE, override=True)
@@ -44,6 +45,7 @@ def load_app_client_config():
         print(f"[-] BŁĄD podczas odczytu {CLIENT_CONFIG_FILE.name}: {e}")
         return None
 
+
 def override_app_client(realm_data, new_client_config):
     if not new_client_config:
         return
@@ -53,18 +55,22 @@ def override_app_client(realm_data, new_client_config):
 
     target_client_id = new_client_config.get("clientId", "app-frontend")
     clients = realm_data["clients"]
-    
+
     updated = False
     for i, existing_client in enumerate(clients):
         if existing_client.get("clientId") == target_client_id:
             clients[i] = new_client_config
             updated = True
-            print(f"  [+] Nadpisano klienta '{target_client_id}' pełną konfiguracją z pliku JSON.")
+            print(
+                f"  [+] Nadpisano klienta '{target_client_id}' pełną konfiguracją z pliku JSON."
+            )
             break
 
     if not updated:
         clients.append(new_client_config)
-        print(f"  [+] Dodano klienta '{target_client_id}' z pliku JSON do sekcji clients.")
+        print(
+            f"  [+] Dodano klienta '{target_client_id}' z pliku JSON do sekcji clients."
+        )
 
 
 def substitute_env_vars(data):
@@ -108,7 +114,9 @@ def apply_pre_substitute_patches(data, file_name):
         for action in actions:
             if action.get("alias") == "webauthn-register-passwordless":
                 action["defaultAction"] = "${KC_MASTER_REQUIRE_REGISTER_WEBAUTHN}"
-                print(f"    [patch] Wstrzyknięto placeholder do 'webauthn-register-passwordless' w realmie master")
+                print(
+                    f"    [patch] Wstrzyknięto placeholder do 'webauthn-register-passwordless' w realmie master"
+                )
 
     if realm_name == "app" or "app" in file_name.lower():
         if "roles" not in data:
@@ -161,9 +169,7 @@ def merge_realms():
         if f.resolve() != OUTPUT_FILE.resolve()
     ]
 
-    source_files.sort(
-        key=lambda p: (0 if "master" in p.name.lower() else 1, p.name)
-    )
+    source_files.sort(key=lambda p: (0 if "master" in p.name.lower() else 1, p.name))
 
     if not source_files:
         if OUTPUT_FILE.exists():
@@ -192,7 +198,9 @@ def merge_realms():
                 if isinstance(data, dict):
                     data = apply_pre_substitute_patches(data, file_path.name)
                 elif isinstance(data, list):
-                    data = [apply_pre_substitute_patches(r, file_path.name) for r in data]
+                    data = [
+                        apply_pre_substitute_patches(r, file_path.name) for r in data
+                    ]
 
                 if isinstance(data, dict) and data.get("realm") == "app":
                     override_app_client(data, client_config_template)
@@ -211,7 +219,7 @@ def merge_realms():
                         if isinstance(realm, dict):
                             process_realm_object(realm, users_data)
                     merged_data.extend(data)
-                    
+
         except Exception as e:
             print(f"[-] BŁĄD podczas odczytu {file_path.name}: {e}")
             sys.exit(1)

@@ -162,6 +162,9 @@ services:
     build: ./backend
     restart: unless-stopped
     environment:
+      HOST: 0.0.0.0
+      PORT: 8000
+      DEBUG: False
       KEYCLOAK_INTERNAL_URL: ${KEYCLOAK_INTERNAL_URL}
       KEYCLOAK_ISSUER_URL: https://${DOMAIN_AUTH}/realms/${KEYCLOAK_APP_REALM}
       KEYCLOAK_REALM: ${KEYCLOAK_APP_REALM}

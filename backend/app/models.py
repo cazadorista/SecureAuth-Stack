@@ -1,6 +1,7 @@
 from app import db
 from datetime import datetime, timezone
 
+
 class Recipe(db.Model):
     __tablename__ = "recipes"
 

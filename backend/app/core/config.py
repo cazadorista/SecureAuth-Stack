@@ -1,5 +1,6 @@
 import os
 
+
 class Config:
     APP_DB_USER = os.getenv("APP_DB_USER", "postgres")
     APP_DB_PASSWORD = os.getenv("APP_DB_PASSWORD", "postgres")

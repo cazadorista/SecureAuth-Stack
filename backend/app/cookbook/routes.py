@@ -5,11 +5,13 @@ from app.cookbook.models import Recipe
 
 cookbook_bp = Blueprint("cookbook", __name__)
 
+
 @cookbook_bp.route("/recipes", methods=["GET"])
 @require_auth
 def get_recipes():
     recipes = Recipe.query.filter_by(owner_id=g.user_id).all()
     return jsonify([r.to_dict() for r in recipes]), 200
+
 
 @cookbook_bp.route("/recipes", methods=["POST"])
 @require_auth
@@ -23,12 +25,13 @@ def create_recipe():
         description=data.get("description", ""),
         ingredients=data.get("ingredients", []),
         instructions=data.get("instructions", ""),
-        owner_id=g.user_id
+        owner_id=g.user_id,
     )
     db.session.add(recipe)
     db.session.commit()
 
     return jsonify(recipe.to_dict()), 201
+
 
 @cookbook_bp.route("/recipes/<int:recipe_id>", methods=["DELETE"])
 @require_auth

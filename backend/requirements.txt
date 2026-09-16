@@ -1,10 +1,10 @@
-Flask==3.0.3
+Flask==3.1.3
 Flask-SQLAlchemy==3.1.1
 Flask-Migrate==4.0.7
 psycopg2-binary==2.9.9
-PyJWT[crypto]==2.8.0
-requests==2.32.3
+PyJWT[crypto]==2.13.0
+requests==2.33.0
 Celery==5.4.0
 redis==5.0.8
-WeasyPrint==62.3
+WeasyPrint==70
 gunicorn==23.0.0

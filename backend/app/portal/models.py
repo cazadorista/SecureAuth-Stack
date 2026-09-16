@@ -1,6 +1,7 @@
 from app.core.db import db
 from datetime import datetime, timezone
 
+
 class UserProfile(db.Model):
     __tablename__ = "user_profiles"
 
