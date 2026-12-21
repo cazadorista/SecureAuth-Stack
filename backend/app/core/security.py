@@ -9,7 +9,7 @@ def require_auth(f):
     def decorated(*args, **kwargs):
         auth_header = request.headers.get("Authorization", None)
         if not auth_header or not auth_header.startswith("Bearer "):
-            return jsonify({"error": "Brak tokenu autoryzacyjnego"}), 401
+            return jsonify({"error": "No authorization token"}), 401
 
         token = auth_header.split(" ")[1]
 
@@ -28,7 +28,7 @@ def require_auth(f):
             g.user_id = payload.get("sub")
             g.user_email = payload.get("email")
         except Exception as e:
-            return jsonify({"error": f"Nieprawidłowy token: {str(e)}"}), 401
+            return jsonify({"error": f"Invalid token: {str(e)}"}), 401
 
         return f(*args, **kwargs)
 

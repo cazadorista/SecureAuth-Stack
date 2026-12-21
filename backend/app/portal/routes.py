@@ -9,7 +9,7 @@ portal_bp = Blueprint("portal", __name__)
 def dashboard_info():
     return jsonify(
         {
-            "message": "Witaj w panelu głównym!",
+            "message": "Welcome to the main dashboard!",
             "user_id": g.user_id,
             "available_apps": ["cookbook", "forms", "blog"],
         }

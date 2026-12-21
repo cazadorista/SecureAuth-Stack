@@ -3,7 +3,6 @@ from flask_migrate import Migrate
 from app.core.config import Config
 from app.core.db import db
 
-# Wczytujemy wszystkie modele, aby Flask-Migrate / Alembic je wykrył
 from app.portal.models import UserProfile
 from app.cookbook.models import Recipe
 
@@ -13,6 +12,7 @@ migrate = Migrate()
 def create_app():
     app = Flask(__name__)
     app.config.from_object(Config)
+    app.json.ensure_ascii = False
 
     db.init_app(app)
     migrate.init_app(app, db)

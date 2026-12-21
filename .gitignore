@@ -3,3 +3,5 @@ postgres_data/
 certs/
 keycloak/import/realms-export.json
 trash_code
+playground/
+.ruff_cache/

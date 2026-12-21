@@ -1,5 +1,5 @@
 <template>
-  <div style="padding: 20px; background: #f3e5f5;">
+  <div style="padding: 20px; background: #232124;">
     <h1>Blog (Blog)</h1>
     <p>Jesteś na subdomenie: {{ hostname }}</p>
   </div>
